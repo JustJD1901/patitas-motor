@@ -144,3 +144,18 @@ En la siguiente tabla las pilas se leen de izquierda a derecha, de la base al to
 | Rehacer | A, B, C | +A, +B, +C | Vacía |
 
 El editor guarda la posición original de la atención eliminada. Así puede reinsertarla en el mismo lugar. Las pilas se actualizan en O(1). Eliminar, deshacer y rehacer pueden costar O(n) cuando necesitan recorrer el historial. La prueba verificó el contenido y el tamaño de ambas pilas en los ocho pasos.
+
+## 8. Patitas v0.2 · Recepción completa
+
+Al finalizar cada consulta, el editor registra la atención en el historial correspondiente. Para simular el error, el primer turno se registró temporalmente en Lola. Se deshizo, se rehízo para demostrar ambas pilas, se deshizo de nuevo y se registró en Toby. Al final, Lola conservó sus tres atenciones del Día 1. Las siete atenciones de la mañana quedaron una sola vez en los historiales correctos.
+
+Moodle da hora, mascota, tipo y motivo. La fecha exacta, el veterinario, el tutor y el costo se tratan como datos ausentes. El reporte distingue el subtotal conocido de los costos pendientes.
+
+| Estructura | Principio | Uso en Patitas | Costos principales |
+|---|---|---|---|
+| Lista enlazada | Secuencial | Historial por mascota | Insertar en extremos O(1), buscar y eliminar por condición O(n) |
+| Cola enlazada | FIFO | Orden de llegada en cada tipo de turno | Encolar, desencolar y consultar frente O(1) |
+| Pila enlazada | LIFO | Acciones para deshacer y rehacer | Apilar, desapilar y consultar tope O(1) |
+| Map | Clave y valor | Asociar mascota con historial | Consulta e inserción O(1) promedio en el modelo de tabla hash |
+
+Se comprobó el orden de atención, los dos promedios y el aviso **No hay turnos en espera** al llamar sobre una sala vacía.
