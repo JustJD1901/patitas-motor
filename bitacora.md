@@ -209,3 +209,22 @@ El nodo `null` termina el recorrido. Para imprimir al revés, cada llamada esper
 | Imprimir al revés | O(n) / O(n) guardando nodos o datos antes de imprimir | O(n) / O(n) por las llamadas | Mostrar la recursiva como demostración en listas pequeñas. Para listas grandes, usar memoria explícita. |
 
 Con Lola, Toby y Mía coincidieron el tamaño, el costo, la búsqueda y el reverso. Con 100.000 nodos sintéticos, `obtenerTamanio()` devolvió 100.000 y Node.js v26.13.0 informó **RangeError: Maximum call stack size exceeded** en `tamanioRecursivo()`. El mensaje indica que se agotó el espacio de la pila de llamadas.
+
+## 12. Patitas v1.0 · Lanzamiento
+
+La demostración reúne catálogo, turnos, corrección, historiales y facturación. `node pruebas/todo.js` comprueba casos normales y casos borde. La prueba final mostró nueve resultados OK y `node demo.js` ejecutó las cinco secciones.
+
+| Reto | Qué construí | Estructura o estrategia |
+|---:|---|---|
+| 1 | Historial manual de Lola | Nodos con referencia al siguiente. |
+| 2 | Inserciones y recorrido | Cabeza y cola para insertar en O(1). |
+| 3 | Corrección de historiales | Referencias anterior y actual para reconectar la lista. |
+| 4 | Patitas v0.1 | Map de historiales y reportes por recorrido. |
+| 5 | Turnos de llegada | Cola enlazada FIFO. |
+| 6 | Prioridad y tiempos | Dos colas y avance del reloj por eventos. |
+| 7 | Deshacer y rehacer | Dos pilas LIFO con acciones reversibles. |
+| 8 | Patitas v0.2 | Integración de recepción, editor e historiales. |
+| 9 | Catálogo jerárquico | Recursión por subcategorías. |
+| 10 | Rutas y paquetes | Búsqueda en profundidad y suma antes del descuento. |
+| 11 | Historial recursivo | Caso base en null y medición del límite de la pila. |
+| 12 | Patitas v1.0 | Organización por módulos, demostración y pruebas finales. |

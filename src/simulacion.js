@@ -1,6 +1,6 @@
-const Recepcion = require("./Recepcion");
+const Recepcion = require("./dominio/Recepcion");
 const turnos = require("./turnos");
-const Editor = require("./Editor");
+const Editor = require("./dominio/Editor");
 const { cargarRegistro, mostrarHistoriales } = require("./reporte");
 
 function aMinutos(hora) {

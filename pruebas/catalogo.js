@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { catalogo, contarServicios, listarCatalogo, profundidad } = require("../src/catalogo");
+const { catalogo, contarServicios, listarCatalogo, profundidad } = require("../src/dominio/catalogo");
 
 assert.equal(contarServicios(catalogo), 9);
 assert.equal(profundidad(catalogo), 3);
@@ -24,7 +24,7 @@ assert.ok(ampliadas.includes("        - Consulta general · $60.000"));
 assert.equal(contarServicios(catalogo), 9);
 console.log("OK: catálogo original y ampliación hasta el cuarto nivel.");
 
-const { buscarServicio, rutaDeServicio, precioPaquete, serviciosEnRango } = require("../src/catalogo");
+const { buscarServicio, rutaDeServicio, precioPaquete, serviciosEnRango } = require("../src/dominio/catalogo");
 const cirugias = catalogo.subcategorias.find(c => c.nombre === "Cirugías");
 const consultasOriginal = catalogo.subcategorias.find(c => c.nombre === "Consultas");
 const vacia = { nombre: "Vacía", servicios: [], subcategorias: [] };

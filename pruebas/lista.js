@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
 function comprobar(lista, esperado) {
     assert.deepEqual(lista.aArreglo(), esperado);
