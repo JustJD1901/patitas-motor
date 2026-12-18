@@ -81,3 +81,27 @@ El control posquirúrgico de Mía cuenta como una atención y suma cero pesos.
 | Eliminar la primera | O(1), actualizando la cabeza | O(n) con `shift` |
 
 El `Map` asocia cada nombre con su historial. Agregar una atención a un historial usa la referencia a su cola.
+
+## 5. La sala de espera
+
+La cola sale en el mismo orden en que llegan los turnos. La traza conceptual de Moodle queda así:
+
+| Paso | Frente | Orden desde el frente | Final |
+|---|---|---|---|
+| Encolar Lola | Lola | Lola | Lola |
+| Encolar Toby | Lola | Lola → Toby | Toby |
+| Encolar Mía | Lola | Lola → Toby → Mía | Mía |
+| Desencolar | Toby | Toby → Mía | Mía |
+
+En la prueba automática usé cinco turnos de la tabla de Moodle. Los tutores no aparecen en la tabla y se guardan como `null`. Los cinco salieron en orden. Al retirar el último, `frente` y `final` quedaron en `null`.
+
+### Medición con 100.000 turnos sintéticos
+
+Los turnos se copiaron antes del cronómetro. Estos son los tiempos de una ejecución en Node.js v26.13.0.
+
+| Estructura | Encolar | Desencolar |
+|---|---:|---:|
+| Cola enlazada | 48,958 ms | 7,624 ms |
+| Arreglo | 49,066 ms con `push` | 2.551,000 ms con `shift` |
+
+En la cola, encolar, desencolar, consultar el frente y consultar el tamaño son O(1). En el arreglo, `push` es O(1) amortizado y `shift` cuesta O(n) por extracción en el modelo de arreglo que desplaza posiciones. Vaciar la cola enlazada cuesta O(n). Repetir `shift` hasta vaciar el arreglo puede costar O(n²). La medición es de una corrida y puede variar.
