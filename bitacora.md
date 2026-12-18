@@ -59,3 +59,25 @@ Al eliminar el único nodo, cabeza y cola vuelven a `null` y el tamaño queda en
 | Eliminar | O(n) | O(1) |
 
 La cola permite acceder al último nodo directamente. Para retirarlo hay que encontrar al penúltimo, ya que cada nodo solo conoce a su siguiente. Cambiar el enlace después de encontrarlo cuesta O(1).
+
+## 4. Patitas v0.1 · Historiales completos
+
+Se cargaron las ocho atenciones de Moodle en orden cronológico por mascota. Al recorrer cada lista se sumó el costo y se guardó la última fecha de vacunación encontrada. `buscar` recuperó el registro de vacunación con esa fecha.
+
+| Mascota | Atenciones | Costo total | Última vacunación |
+|---|---:|---:|---|
+| Lola | 3 | $275.000 | 02/02 |
+| Toby | 3 | $265.000 | 05/04 |
+| Mía | 2 | $280.000 | Sin registro |
+
+El control posquirúrgico de Mía cuenta como una atención y suma cero pesos.
+
+| Operación | Lista enlazada con cabeza y cola | Arreglo |
+|---|---|---|
+| Agregar al final | O(1) | O(1) amortizado con `push` |
+| Agregar al inicio | O(1) | O(n) con `unshift` |
+| Acceder a la atención k | O(k), hasta O(n) | O(1) por índice |
+| Buscar por condición | O(n) | O(n) |
+| Eliminar la primera | O(1), actualizando la cabeza | O(n) con `shift` |
+
+El `Map` asocia cada nombre con su historial. Agregar una atención a un historial usa la referencia a su cola.
