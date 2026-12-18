@@ -196,3 +196,16 @@ Al buscar se devuelve el resultado de inmediato. Para armar la ruta se agrega ca
 ### Error del descuento repetido
 
 Esterilización suma 630.000 y Limpieza dental suma 150.000. El paquete incluye 780.000 pesos, y aplicar una sola vez el 10 % da **702.000**. Si se aplicara también a cada hija, darían 567.000 y 135.000. Aplicar otra vez el 10 % a esos 702.000 dejaría **631.800 pesos**, es decir, 70.200 menos de lo correcto. El código separa la suma recursiva del descuento.
+
+## 11. El historial de forma recursiva
+
+El nodo `null` termina el recorrido. Para imprimir al revés, cada llamada espera hasta que su siguiente termine. Al regresar, la llamada imprime el dato del nodo que guardaba. Por eso el último nodo sale primero.
+
+| Operación | Iterativa, tiempo / espacio | Recursiva, tiempo / espacio | Elección para el motor |
+|---|---|---|---|
+| Tamaño | O(n) / O(1) si se recuentan nodos, O(1) / O(1) con el contador guardado | O(n) / O(n) | Mantener el contador para consultas de tamaño. |
+| Sumar costos conocidos | O(n) / O(1) | O(n) / O(n) | Recorrer con acumulador para que el historial pueda crecer. |
+| Buscar | O(n) / O(1) en el peor caso | O(n) / O(n) en el peor caso | Usar la búsqueda iterativa. |
+| Imprimir al revés | O(n) / O(n) guardando nodos o datos antes de imprimir | O(n) / O(n) por las llamadas | Mostrar la recursiva como demostración en listas pequeñas. Para listas grandes, usar memoria explícita. |
+
+Con Lola, Toby y Mía coincidieron el tamaño, el costo, la búsqueda y el reverso. Con 100.000 nodos sintéticos, `obtenerTamanio()` devolvió 100.000 y Node.js v26.13.0 informó **RangeError: Maximum call stack size exceeded** en `tamanioRecursivo()`. El mensaje indica que se agotó el espacio de la pila de llamadas.
