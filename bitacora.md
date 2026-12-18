@@ -178,3 +178,21 @@ Se comprobó el orden de atención, los dos promedios y el aviso **No hay turnos
 4. Sale `contarServicios(Cirugías)` y devuelve **3**.
 
 El catálogo original tiene 9 servicios y 3 niveles con la raíz incluida. Para probar la generalidad usé una copia del catálogo y añadí una rama de ejemplo llamada Oftalmología. Reutilicé en ella un servicio y un precio del catálogo oficial. La copia dio 10 servicios y 4 niveles, con la sangría del cuarto nivel comprobada.
+
+## 10. Buscar en profundidad
+
+| Prueba | Resultado |
+|---|---|
+| Buscar Rabia en una rama superficial | 45.000 pesos |
+| Buscar Gata en una rama profunda | 280.000 pesos |
+| Ruta de Gata | Patitas → Cirugías → Esterilización → Gata |
+| Buscar Peluquería y su ruta | `null` en ambos casos |
+| Rango inclusivo de 80.000 a 150.000 | Consulta a domicilio, Dermatología, Cardiología, Con anestesia y Triple felina |
+| Paquete de Cirugías | **702.000 pesos** |
+| Categoría vacía | Paquete de 0 pesos |
+
+Al buscar se devuelve el resultado de inmediato. Para armar la ruta se agrega cada categoría al entrar y se quita al retroceder de una rama sin coincidencia.
+
+### Error del descuento repetido
+
+Esterilización suma 630.000 y Limpieza dental suma 150.000. El paquete incluye 780.000 pesos, y aplicar una sola vez el 10 % da **702.000**. Si se aplicara también a cada hija, darían 567.000 y 135.000. Aplicar otra vez el 10 % a esos 702.000 dejaría **631.800 pesos**, es decir, 70.200 menos de lo correcto. El código separa la suma recursiva del descuento.
