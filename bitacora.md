@@ -105,3 +105,23 @@ Los turnos se copiaron antes del cronómetro. Estos son los tiempos de una ejecu
 | Arreglo | 49,066 ms con `push` | 2.551,000 ms con `shift` |
 
 En la cola, encolar, desencolar, consultar el frente y consultar el tamaño son O(1). En el arreglo, `push` es O(1) amortizado y `shift` cuesta O(n) por extracción en el modelo de arreglo que desplaza posiciones. Vaciar la cola enlazada cuesta O(n). Repetir `shift` hasta vaciar el arreglo puede costar O(n²). La medición es de una corrida y puede variar.
+
+## 6. Urgencias primero
+
+### Cálculo manual antes de programar
+
+Cada consulta dura 20 minutos. Al quedar libre el consultorio, entran en la cola todos los turnos que ya llegaron, incluidos los de esa misma hora. Se elige una urgencia antes de una consulta general y se conserva el orden de llegada dentro de cada grupo.
+
+| Orden | Mascota | Tipo | Llegada | Inicio | Espera (min) |
+|---:|---|---|---|---|---:|
+| 1 | Toby | General | 08:00 | 08:00 | 0 |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 10 |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 15 |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 0 |
+| 5 | Max | General | 08:05 | 09:20 | 75 |
+| 6 | Simón | General | 08:20 | 09:40 | 80 |
+| 7 | Nala | General | 08:40 | 10:00 | 80 |
+
+Urgencias: 25 / 3 = **8,33 min**. Generales: 235 / 4 = **58,75 min**.
+
+La prueba comparó el orden, los inicios, las esperas y los dos promedios. El programa coincidió con el cálculo. Si la sala queda vacía, el reloj salta a la siguiente llegada. Encolar y llamar al siguiente cuestan O(1). La simulación ordena las llegadas para aceptar un arreglo desordenado y luego procesa cada turno una vez. El tiempo total es O(n log n) en el peor caso y el espacio es O(n).
