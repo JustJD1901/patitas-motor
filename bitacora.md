@@ -39,3 +39,23 @@ Cada cadena se lee desde `cabeza`. La última letra es el nodo que debe señalar
 | `estaVacia`, `obtenerTamanio` | O(1) | O(1) |
 
 El tamaño aumenta en uno por inserción. Las seis pruebas comprobaron el orden y que la cola termina en `null`.
+
+## 3. Corregir el historial sin romper la cadena
+
+### Diagramas antes de eliminar
+
+| Caso desde A → B → C → null | Cambio | Resultado |
+|---|---|---|
+| Eliminar cabeza A | La cabeza pasa a B. | B → C → null |
+| Eliminar el nodo intermedio B | A enlaza directamente a C. | A → C → null |
+| Eliminar cola C | B enlaza a null y pasa a ser la cola. | A → B → null |
+
+Al eliminar el único nodo, cabeza y cola vuelven a `null` y el tamaño queda en cero. Cuando la condición no coincide, la lista queda intacta. Las pruebas verificaron estos dos casos, eliminar en vacío, eliminar cabeza y cola, e insertar tras la cola. También comprobaron búsqueda e inserción y eliminación en el medio.
+
+| Operación | Tiempo en el peor caso | Espacio adicional |
+|---|---|---|
+| Buscar | O(n) | O(1) |
+| Insertar después | O(n) | O(1) |
+| Eliminar | O(n) | O(1) |
+
+La cola permite acceder al último nodo directamente. Para retirarlo hay que encontrar al penúltimo, ya que cada nodo solo conoce a su siguiente. Cambiar el enlace después de encontrarlo cuesta O(1).
