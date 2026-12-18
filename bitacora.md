@@ -159,3 +159,22 @@ Moodle da hora, mascota, tipo y motivo. La fecha exacta, el veterinario, el tuto
 | Map | Clave y valor | Asociar mascota con historial | Consulta e inserción O(1) promedio en el modelo de tabla hash |
 
 Se comprobó el orden de atención, los dos promedios y el aviso **No hay turnos en espera** al llamar sobre una sala vacía.
+
+## 9. El catálogo de servicios anidado
+
+### Diseño antes de programar
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| `contarServicios` | Sin hijas, cuenta los servicios propios. | Llama a la función con cada hija. | Suma los conteos al total propio. |
+| `listarCatalogo` | Sin hijas, imprime la categoría y sus servicios. | Llama a cada hija con un nivel más. | Escribe cada rama con su sangría. |
+| `profundidad` | Una categoría sin hijas tiene profundidad 1. | Calcula la profundidad de cada hija. | Toma la mayor y suma 1. |
+
+### Traza de la pila con Cirugías
+
+1. Entra `contarServicios(Cirugías)` con total 0.
+2. Entra `contarServicios(Esterilización)`. Sin hijas, devuelve 2. Cirugías pasa a 2.
+3. Entra `contarServicios(Limpieza dental)`. Sin hijas, devuelve 1. Cirugías pasa a 3.
+4. Sale `contarServicios(Cirugías)` y devuelve **3**.
+
+El catálogo original tiene 9 servicios y 3 niveles con la raíz incluida. Para probar la generalidad usé una copia del catálogo y añadí una rama de ejemplo llamada Oftalmología. Reutilicé en ella un servicio y un precio del catálogo oficial. La copia dio 10 servicios y 4 niveles, con la sangría del cuarto nivel comprobada.
