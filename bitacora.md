@@ -125,3 +125,22 @@ Cada consulta dura 20 minutos. Al quedar libre el consultorio, entran en la cola
 Urgencias: 25 / 3 = **8,33 min**. Generales: 235 / 4 = **58,75 min**.
 
 La prueba comparó el orden, los inicios, las esperas y los dos promedios. El programa coincidió con el cálculo. Si la sala queda vacía, el reloj salta a la siguiente llegada. Encolar y llamar al siguiente cuestan O(1). La simulación ordena las llegadas para aceptar un arreglo desordenado y luego procesa cada turno una vez. El tiempo total es O(n log n) en el peor caso y el espacio es O(n).
+
+## 7. Deshacer y rehacer
+
+Construí la pila con nodos porque sus operaciones cambian solo el tope o consultan el contador. Apilar, desapilar, ver el tope, consultar el tamaño y saber si está vacía cuestan O(1). La pila usa O(n) en total para n acciones.
+
+En la siguiente tabla las pilas se leen de izquierda a derecha, de la base al tope. + significa agregar y − eliminar. A, B y C representan las tres atenciones de Lola que ya venían en Moodle.
+
+| Paso | Historial | Deshacer | Rehacer |
+|---|---|---|---|
+| Agregar A | A | +A | Vacía |
+| Agregar B | A, B | +A, +B | Vacía |
+| Eliminar A | B | +A, +B, −A | Vacía |
+| Deshacer | A, B | +A, +B | −A |
+| Deshacer | A | +A | −A, +B |
+| Rehacer | A, B | +A, +B | −A |
+| Agregar C | A, B, C | +A, +B, +C | Vacía |
+| Rehacer | A, B, C | +A, +B, +C | Vacía |
+
+El editor guarda la posición original de la atención eliminada. Así puede reinsertarla en el mismo lugar. Las pilas se actualizan en O(1). Eliminar, deshacer y rehacer pueden costar O(n) cuando necesitan recorrer el historial. La prueba verificó el contenido y el tamaño de ambas pilas en los ocho pasos.
